@@ -70,14 +70,7 @@ Description: Inference of large language models in pure C/C++ (tools)
  ggml backends.
  .
  llama-server: HTTP server support.
-
-# This should actually be in ggml
-Package: argeo-llama.cpp-rpc
-Architecture: any
-Depends: argeo-libggml0-backend-rpc,
-         ${misc:Depends},
-         ${shlibs:Depends},
-Description: Inference of large language models in pure C/C++ (RPC server)
+ .
  ggml-rpc-server: ggml RPC server.
 
 Package: argeo-libllama-dev
