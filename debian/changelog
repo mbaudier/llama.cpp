@@ -1,7 +1,8 @@
 argeo-llama.cpp (0.0.8681-2) stable; urgency=medium
 
+  * Add Python model conversion script
   * Move ggml-rpc-server to argeo-llama.cpp-tools
-  * Remove argeo-llama.cpp-tools-rpc
+  * Remove package argeo-llama.cpp-tools-rpc
 
  -- Mathieu Baudier <mbaudier@argeo.org>  Fri, 24 Jul 2026 10:56:49 +0000
 
