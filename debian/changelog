@@ -1,4 +1,10 @@
-argeo-llama.cpp (0.0.8681-2) stable; urgency=medium
+argeo-llama.cpp (0.0.10438-1) trixie; urgency=medium
+
+  * Update upstream
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Sat, 15 Aug 2026 13:27:17 +0000
+
+argeo-llama.cpp (0.0.8681-2) trixie; urgency=medium
 
   * Add Python model conversion script
   * Move ggml-rpc-server to argeo-llama.cpp-tools
@@ -6,7 +12,7 @@ argeo-llama.cpp (0.0.8681-2) stable; urgency=medium
 
  -- Mathieu Baudier <mbaudier@argeo.org>  Fri, 24 Jul 2026 10:56:49 +0000
 
-argeo-llama.cpp (0.0.8681-1) stable; urgency=medium
+argeo-llama.cpp (0.0.8681-1) trixie; urgency=medium
 
   * Rename packages
 
