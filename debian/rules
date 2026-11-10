@@ -25,7 +25,6 @@ include /usr/share/dpkg/pkg-info.mk
 
 CMAKE_FLAGS = \
               -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-              -DLLAMA_BUILD_NUMBER=$(subst 0.0.,,$(DEB_VERSION_UPSTREAM)) \
               -DLLAMA_BUILD_COMMIT=Argeo \
               -DLLAMA_USE_SYSTEM_GGML=ON \
               \
