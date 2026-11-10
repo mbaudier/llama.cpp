@@ -1,3 +1,9 @@
+argeo-llama.cpp (0.6.0-1) trixie; urgency=medium
+
+  * Update upstream
+
+ -- Mathieu Baudier <mbaudier@argeo.org>  Tue, 10 Nov 2026 07:55:41 +0000
+
 argeo-llama.cpp (0.0.10438-1) trixie; urgency=medium
 
   * Update upstream
