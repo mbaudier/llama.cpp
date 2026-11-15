@@ -64,25 +64,11 @@ execute_after_dh_auto_install-arch:
 		debian/tmp/usr/bin/llama-cli --device none --completion-bash \
 		> completions/llama-cli
 
-# Move executables to ggml's libexec, so that they can load the GGML backends
-# and link them in usr/bin
-	mkdir -p debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml
 	for progname in debian/tmp/usr/bin/llama-*; do \
 		progname_base=$$(basename $$progname); \
-    	mv $$progname debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/; \
-		ln -s --relative -t debian/tmp/usr/bin \
-		 debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/$$progname_base; \
 		[ "$$progname_base" != "llama-cli" ] || continue ; \
 		ln -r -s completions/llama-cli completions/$$progname_base; \
-	done
-	
-	# Unified binary
-	mv debian/tmp/usr/bin/llama debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/
-	ln -s --relative -t debian/tmp/usr/bin debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/llama
-	
-	# RPC server
-	mv debian/tmp/usr/bin/ggml-rpc-server debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/
-	ln -s --relative -t debian/tmp/usr/bin debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/ggml-rpc-server
+	done	
 
 override_dh_auto_test:
 	dh_auto_test -- ARGS+="-LE python -E '$(LLAMA_PKG_EXCLUDE_TESTS)'"
