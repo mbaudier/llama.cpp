@@ -33,7 +33,7 @@ CMAKE_FLAGS = \
               -DLLAMA_OPENSSL=ON \
               -DLLAMA_BUILD_TOOLS=ON \
               -DLLAMA_BUILD_EXAMPLES=OFF \
-              -DLLAMA_BUILD_TESTS=OFF \
+              -DLLAMA_BUILD_TESTS=ON \
               -DLLAMA_BUILD_SERVER=ON \
 
 FLAGS_ARGEO=-O3 -g -DNDEBUG
@@ -46,6 +46,8 @@ CMAKE_FLAGS += -DCMAKE_C_COMPILER=clang \
  
 CMAKE_FLAGS += -DCMAKE_C_FLAGS_RELWITHDEBINFO="$(FLAGS_ARGEO)" \
                -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="$(FLAGS_ARGEO)" \
+
+LLAMA_PKG_EXCLUDE_TESTS = test-generate-fp8-models|test-generate-models|test-generate-speculative-target|test-jinja-py|test-download-model|test-arg-parser|test-tiled-mulmat|test-fp8-requantize|test-speculative-rejection-sampling|test-llama-context|test-llama-context-model|test-thread-safety
 
 # Use build/ for output, so that it is in the .gitignore of upstream
 %:
@@ -82,10 +84,9 @@ execute_after_dh_auto_install-arch:
 	mv debian/tmp/usr/bin/ggml-rpc-server debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/
 	ln -s --relative -t debian/tmp/usr/bin debian/tmp/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml/ggml-rpc-server
 
-# No tests for now, as many need some kind of model we don't have
 override_dh_auto_test:
-	:
-	
+	dh_auto_test -- ARGS+="-LE python -E '$(LLAMA_PKG_EXCLUDE_TESTS)'"
+
 override_dh_dwz:
 	# Skip dwz optimization when using clang
 

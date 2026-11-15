@@ -23,6 +23,9 @@
 /usr/bin/ggml-rpc-server
 /usr/libexec/*/ggml/ggml-rpc-server
 
+# Test utilities with same path as in official Debian
+usr/bin/test-llama-archs       usr/libexec/${DEB_HOST_MULTIARCH}/llama.cpp-tests
+
 # Common libraries
 # TODO move to libexec?
 /usr/lib/*/libllama-*
