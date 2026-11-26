@@ -1,10 +1,8 @@
-/usr/include/llama*.h
-include/llama-cpp.h /usr/include/
-/usr/include/mtmd*.h
+usr/include
 
 # Symbolic links
-/usr/lib/*/libllama.so
-/usr/lib/*/libmtmd.so
+usr/lib/*/libllama.so
+usr/lib/*/libmtmd.so
 
-/usr/lib/*/pkgconfig/*.pc
-/usr/lib/*/cmake/llama/llama-*.cmake
+usr/lib/*/pkgconfig/*.pc
+usr/lib/*/cmake/llama/llama-*.cmake

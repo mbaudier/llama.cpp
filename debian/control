@@ -20,8 +20,8 @@ Build-Depends: dh-sequence-bash-completion,
                pkgconf,
 Rules-Requires-Root: no
 
-Package: argeo-libllama0
-Conflicts: libllama0
+Package: argeo-libllama1
+Conflicts: libllama1
 Section: libs
 Architecture: any
 Multi-Arch: same
@@ -32,13 +32,13 @@ Description: Inference of large language models in pure C/C++ (shared library)
  llama.cpp leverages the ggml tensor library in order to run
  large language models (LLMs) provided in the GGUF file format.
 
-Package: argeo-libmtmd0
-Conflicts: libmtmd0
+Package: argeo-libmtmd1
+Conflicts: libmtmd1
 Section: libs
 Architecture: any
 Multi-Arch: same
 Pre-Depends: ${misc:Pre-Depends}
-Depends: argeo-libllama0 (= ${binary:Version}),
+Depends: argeo-libllama1 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends},
 Description: Inference of large language models in pure C/C++ (multimodal library)
@@ -48,9 +48,9 @@ Description: Inference of large language models in pure C/C++ (multimodal librar
 Package: argeo-llama.cpp-tools
 Conflicts: llama.cpp-tools
 Architecture: any
-Depends: argeo-libggml0-backend-cpu,
-         argeo-libllama0 (= ${binary:Version}),
-         argeo-libmtmd0 (= ${binary:Version}),
+Depends: argeo-libggml1-backend-cpu,
+         argeo-libllama1 (= ${binary:Version}),
+         argeo-libmtmd1 (= ${binary:Version}),
          ${misc:Depends},
          ${shlibs:Depends},
 Description: Inference of large language models in pure C/C++ (tools)
@@ -61,6 +61,8 @@ Description: Inference of large language models in pure C/C++ (tools)
  llama-completion: simple tool for text-only inference.
  .
  llama-mtmd-cli: simple tool for vision inference.
+ .
+ llama-tts: simple tool for text-to-speech.
  .
  llama-quantize: utility to "quantize" a large language model
  GGUF file. Quantizing is the process of reducing the precision of
@@ -78,8 +80,8 @@ Conflicts: libllama-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: argeo-libllama0 (= ${binary:Version}),
-         argeo-libmtmd0 (= ${binary:Version}),
+Depends: argeo-libllama1 (= ${binary:Version}),
+         argeo-libmtmd1 (= ${binary:Version}),
          argeo-libggml-dev,
          ${misc:Depends},
 Description: Inference of large language models in pure C/C++ (development files)

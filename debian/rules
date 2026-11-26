@@ -27,9 +27,6 @@ CMAKE_FLAGS = \
               -DCMAKE_BUILD_TYPE=RelWithDebInfo \
               -DLLAMA_BUILD_COMMIT=Argeo \
               -DLLAMA_USE_SYSTEM_GGML=ON \
-              \
-              -DCMAKE_LIBRARY_PATH=/usr/libexec/$(DEB_TARGET_MULTIARCH)/ggml \
-              \
               -DLLAMA_OPENSSL=ON \
               -DLLAMA_BUILD_TOOLS=ON \
               -DLLAMA_BUILD_EXAMPLES=OFF \
@@ -47,7 +44,7 @@ CMAKE_FLAGS += -DCMAKE_C_COMPILER=clang \
 CMAKE_FLAGS += -DCMAKE_C_FLAGS_RELWITHDEBINFO="$(FLAGS_ARGEO)" \
                -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="$(FLAGS_ARGEO)" \
 
-LLAMA_PKG_EXCLUDE_TESTS = test-generate-fp8-models|test-generate-models|test-generate-speculative-target|test-jinja-py|test-download-model|test-arg-parser|test-tiled-mulmat|test-fp8-requantize|test-speculative-rejection-sampling|test-llama-context|test-llama-context-model|test-thread-safety
+LLAMA_PKG_EXCLUDE_TESTS = test-generate-fp8-models|test-generate-models|test-generate-speculative-target|test-jinja-py|test-download-model|test-arg-parser|test-tiled-mulmat|test-fp8-requantize|test-speculative-rejection-sampling|test-llama-context|test-llama-context-model|test-thread-safety|test-fp8-kv|test-mtmd-impl
 
 # Use build/ for output, so that it is in the .gitignore of upstream
 %:

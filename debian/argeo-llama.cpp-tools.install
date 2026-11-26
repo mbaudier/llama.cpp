@@ -1,10 +1,10 @@
-# Unified binary
-usr/bin/llama
+# Utilities
 usr/bin/llama-completion
 usr/bin/llama-quantize
 usr/bin/llama-bench
 usr/bin/llama-cli
 usr/bin/llama-mtmd-cli
+usr/bin/llama-tts
 usr/bin/llama-server
 usr/bin/ggml-rpc-server
 
@@ -12,10 +12,11 @@ usr/bin/ggml-rpc-server
 usr/bin/test-llama-archs       usr/libexec/${DEB_HOST_MULTIARCH}/llama.cpp-tests
 
 # Common libraries
-# TODO move to libexec?
-usr/lib/*/libllama-*
+usr/lib/${DEB_HOST_MULTIARCH}/libllama-*
 
-# Model conversion scripts
-convert_hf_to_gguf.py usr/share/doc/llama.cpp-tools/scripts/
-requirements/requirements-convert_hf_to_gguf_update.txt usr/share/doc/llama.cpp-tools/scripts/
-requirements/requirements-convert_legacy_llama.txt usr/share/doc/llama.cpp-tools/scripts/
+# Model conversion scripts with same paths as in official Debian
+#convert_hf_to_gguf.py		        usr/share/llama.cpp/llama.cpp-tools/
+#conversion/                         usr/share/llama.cpp/llama.cpp-tools/
+
+#requirements/requirements-convert_hf_to_gguf_update.txt usr/share/llama.cpp/llama.cpp-tools/
+#requirements/requirements-convert_legacy_llama.txt usr/share/llama.cpp/llama.cpp-tools/
