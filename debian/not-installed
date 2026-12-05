@@ -1,9 +1,3 @@
-# We don't use the unified binary
-usr/bin/llama
-
-# Most executables produced are not stable enough to be distributed
-/usr/bin/llama-*
-
 # Python is not supported
 /usr/bin/*.py
 

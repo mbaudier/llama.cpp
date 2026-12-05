@@ -1,11 +1,6 @@
 # Utilities
-usr/bin/llama-completion
-usr/bin/llama-quantize
-usr/bin/llama-bench
-usr/bin/llama-cli
-usr/bin/llama-mtmd-cli
-usr/bin/llama-tts
-usr/bin/llama-server
+usr/bin/llama
+usr/bin/llama-*
 usr/bin/ggml-rpc-server
 
 # Test utilities with same path as in official Debian
